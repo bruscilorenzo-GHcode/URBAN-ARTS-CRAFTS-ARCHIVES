@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+.netlify
+.vercel
+*.tsbuildinfo
+.DS_Store
+.env*
