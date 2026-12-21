@@ -936,13 +936,17 @@ export default function UrbanStorytelling() {
           return [...remote, ...localZone, ...others].slice(0, 144)
         })
       } catch {
-        // Offline: restore the last loaded wall of this DZ (text/media ids);
-        // media bytes follow the browser cache.
+        // Offline / remote archive unavailable: restore the last loaded wall
+        // of this DZ, or use the curated Napoli Est seed as a read-only demo.
         const cached = loadCachedStories(zone.id, storage)
-        if (!cached || cancelled) return
+        if (cancelled) return
+        const fallback = cached?.stories.length
+          ? cached.stories
+          : zone.id === 'napoli_est' ? NAPOLI_SEED_STORIES : []
+        if (fallback.length === 0) return
         setStories((prev) => {
           if (prev.some((story) => story.dz === zone.id)) return prev
-          return [...cached.stories, ...prev.filter((story) => story.dz !== zone.id)].slice(0, 144)
+          return [...fallback, ...prev.filter((story) => story.dz !== zone.id)].slice(0, 144)
         })
       }
     })()

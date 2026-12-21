@@ -131,15 +131,21 @@ function queryFromRecord(raw: unknown): Query {
 }
 
 async function loadStories(dz: string): Promise<StateStory[]> {
-  const store = getStore(STORIES_STORE, { consistency: 'strong' })
-  const listed = await store.list({ prefix: storyPrefix(dz) })
-  const keys = listed.blobs.map((blob) => blob.key).slice(-MAX_STORED_STORIES)
-  const stories: StateStory[] = []
-  for (const key of keys) {
-    const stored = await store.get(key, { type: 'json' }) as StateStory | null
-    if (stored && stored.dz === dz) stories.push(stored)
+  try {
+    const store = getStore(STORIES_STORE, { consistency: 'strong' })
+    const listed = await store.list({ prefix: storyPrefix(dz) })
+    const keys = listed.blobs.map((blob) => blob.key).slice(-MAX_STORED_STORIES)
+    const stories: StateStory[] = []
+    for (const key of keys) {
+      const stored = await store.get(key, { type: 'json' }) as StateStory | null
+      if (stored && stored.dz === dz) stories.push(stored)
+    }
+    return stories
+  } catch {
+    // Remote archive unreachable: the client can still render the curated
+    // seed fallback and the calendar; the state is computed on an empty corpus.
+    return []
   }
-  return stories
 }
 
 function calendarFor(pack: ProjectPack, year: number): CalendarSnapshot {

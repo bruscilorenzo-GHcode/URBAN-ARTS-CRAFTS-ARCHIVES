@@ -62,8 +62,10 @@ export default async (req: Request, _ctx: unknown): Promise<Response> => {
         }
       }
       return json(200, { stories: newestFirst(stories) })
-    } catch (err) {
-      return json(503, { error: 'story storage unavailable', detail: messageOf(err) })
+    } catch {
+      // Storage temporarily unavailable: return an empty wall so the client
+      // can fall back to its curated seed; writes still report errors.
+      return json(200, { stories: [] })
     }
   }
 
