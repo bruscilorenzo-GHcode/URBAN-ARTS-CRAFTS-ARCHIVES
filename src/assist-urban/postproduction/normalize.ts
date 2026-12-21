@@ -7,7 +7,7 @@
 
 import type { TextSource } from './types.js'
 
-export const MAX_UTTERANCE_TEXT = 4000
+export const MAX_UTTERANCE_TEXT = Number.POSITIVE_INFINITY
 
 export function normalizeText(input: string): string {
   return input

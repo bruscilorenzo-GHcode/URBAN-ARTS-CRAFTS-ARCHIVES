@@ -5,7 +5,7 @@ Controllo automatico eseguito nel pannello **Importa da DOCX/PDF** prima della p
 Beirut/Damasco e le zone pilota (curatore Lorenzo Trombetta e ricercatori).
 
 ## File
-- `.docx` o `.pdf` con testo digitale, massimo 25 MB. Un `.pdf` scansionato/solo immagini
+- `.docx` o `.pdf` con testo digitale, massimo 100 MB. Un `.pdf` scansionato/solo immagini
   richiede OCR: viene rifiutato con "nessuna scheda numerata".
 - Il file resta sul dispositivo; vengono estratte solo le schede e le immagini incorporate.
 
@@ -25,15 +25,18 @@ Beirut/Damasco e le zone pilota (curatore Lorenzo Trombetta e ricercatori).
 - titolo scheda mancante; riga luogo mancante; prima riga occupata da una riga strutturale;
 - coordinate nella riga luogo o nel testo (ammesse solo in `Sulla mappa: punto (lat, lon)`);
 - riga `Sulla mappa:` non riconosciuta; coordinate fuori intervallo o a >100 km dal centro zona;
-- testo oltre 4000 caratteri; immagine in formato non supportato o vuota;
+- immagine in formato non supportato o vuota;
 - scheda mal numerata (salti/duplicati).
 
 ## Avvisi (si può pubblicare, ma vanno sistemati)
 - nessun riferimento geografico (la storia non apparirà sulla mappa);
 - `Sulla mappa: quartiere` non geocodificato, o punto a 25–100 km dal centro zona;
-- testo oltre 3600 caratteri, corpo <20 caratteri, titolo duplicato;
+- corpo mancante, titolo duplicato;
 - righe strutturali senza due punti, temi fuori lessico o >8;
 - foto mancante in una scheda mentre altre ne hanno una.
 
 Il pannello mostra gli errori per scheda, consente di **scaricare il report** e riporta i conteggi;
 gli errori bloccano il pulsante di pubblicazione, gli avvisi no.
+
+## Testo
+Nessun limite applicativo di caratteri: il testo viene conservato integralmente (resta solo il limite tecnico della piattaforma di deploy per la singola richiesta HTTP, circa 4 MB su Vercel).

@@ -37,7 +37,6 @@ export interface PreflightInput {
   stories: PreflightStoryInput[]
   zone: Pick<DramaturgicalZone, 'id' | 'name' | 'city' | 'center' | 'zoom'>
   allowedThemes?: string[]
-  maxChars?: number
   maxDistanceKm?: number
 }
 
@@ -48,7 +47,6 @@ export interface PreflightStats {
   withGeo: number
   withPhoto: number
   withThemes: number
-  maxChars: number
 }
 
 export interface PreflightReport {
@@ -86,7 +84,6 @@ export function preflightImportedStories(input: PreflightInput): PreflightReport
     stories,
     zone,
     allowedThemes,
-    maxChars = 4000,
     maxDistanceKm = 25,
   } = input
   const sourceKind = input.source
@@ -98,7 +95,6 @@ export function preflightImportedStories(input: PreflightInput): PreflightReport
     withGeo: 0,
     withPhoto: 0,
     withThemes: 0,
-    maxChars: 0,
   }
 
   if (sourceKind === 'pdf' && stories.length === 0) {
@@ -187,24 +183,12 @@ export function preflightImportedStories(input: PreflightInput): PreflightReport
     }
 
     const body = draft.text.split('\n').slice(1).join('\n').trim()
-    if (body.length < 20) {
-      issues.push(issue('warning', 'story-body-short', {
-        it: 'Corpo della storia molto breve (meno di 20 caratteri).',
-        en: 'Story body very short (fewer than 20 characters).',
+    if (body.length === 0) {
+      issues.push(issue('warning', 'story-body-missing', {
+        it: 'Corpo della storia mancante: dopo la riga del luogo non c’è testo.',
+        en: 'Story body missing: there is no text after the place line.',
       }, extra))
     }
-    if (draft.text.length > maxChars) {
-      issues.push(issue('error', 'story-text-too-long', {
-        it: `Testo troppo lungo: ${draft.text.length} caratteri (limite ${maxChars}). Accorcia la scheda.`,
-        en: `Text too long: ${draft.text.length} characters (limit ${maxChars}). Shorten the card.`,
-      }, extra))
-    } else if (draft.text.length > maxChars - 300) {
-      issues.push(issue('warning', 'story-text-near-limit', {
-        it: `Testo vicino al limite: ${draft.text.length}/${maxChars} caratteri.`,
-        en: `Text near the limit: ${draft.text.length}/${maxChars} characters.`,
-      }, extra))
-    }
-    stats.maxChars = Math.max(stats.maxChars, draft.text.length)
 
     const geoSource = geo?.source ?? 'none'
     if (geoSource !== 'none') stats.withGeo += 1

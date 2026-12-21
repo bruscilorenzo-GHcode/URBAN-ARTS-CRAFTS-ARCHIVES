@@ -31,7 +31,7 @@ describe('import formatting preflight', () => {
     expect(report.ok).toBe(true)
     expect(report.errors).toBe(0)
     expect(report.stats).toMatchObject({ stories: 2, withGeo: 2, withTitle: 2, withPlace: 2 })
-    expect(report.stats.maxChars).toBeLessThanOrEqual(4000)
+    expect(report.stats.withGeo).toBe(2)
   })
 
   it('flags malformed map lines, missing geo and coordinates in the place line as errors/warnings', () => {
@@ -66,22 +66,34 @@ describe('import formatting preflight', () => {
     expect(report.issues.some((item) => item.code === 'geo-missing')).toBe(true)
   })
 
-  it('blocks texts over the server limit and points too far from the selected zone', () => {
-    const longText = 'parola '.repeat(700)
-    const doc = parsed([
-      `1. Troppo lunga\nBeirut, Hamra.\n${longText}\nSulla mappa: punto (33.8932, 35.5058)`,
-      '2. Fuori zona\nBeirut, Hamra.\nTesto normale abbastanza lungo per questa seconda scheda.\nSulla mappa: punto (40.8456, 14.3288)',
+  it('does not put a character limit on texts and still blocks points too far from the selected zone', () => {
+    const longText = 'parola '.repeat(3000)
+    const longDoc = parsed([
+      `1. Testo lungo\nBeirut, Hamra.\n${longText}\nSulla mappa: punto (33.8932, 35.5058)`,
     ])
-    const report = preflightImportedStories({
-      documentTitle: doc.title,
+    const longReport = preflightImportedStories({
+      documentTitle: longDoc.title,
       source: 'docx',
-      stories: doc.stories.map((draft) => ({ draft, geo: geo('document') })),
+      stories: longDoc.stories.map((draft) => ({ draft, geo: geo('document') })),
       zone: ZONE,
     })
-    expect(report.ok).toBe(false)
-    expect(report.issues.map((item) => item.code)).toEqual(expect.arrayContaining(['story-text-too-long', 'geo-point-too-far']))
-    expect(preflightReportText(report, 'it')).toContain('ERRORE')
-    expect(preflightReportText(report, 'en')).toContain('ERROR')
+    expect(longDoc.stories[0]!.text.length).toBeGreaterThan(4000)
+    expect(longReport.issues.some((item) => /text|chars/.test(item.code))).toBe(false)
+    expect(longReport.ok).toBe(true)
+
+    const farDoc = parsed([
+      '1. Fuori zona\nBeirut, Hamra.\nTesto normale abbastanza lungo per questa scheda.\nSulla mappa: punto (40.8456, 14.3288)',
+    ])
+    const farReport = preflightImportedStories({
+      documentTitle: farDoc.title,
+      source: 'docx',
+      stories: farDoc.stories.map((draft) => ({ draft, geo: geo('document') })),
+      zone: ZONE,
+    })
+    expect(farReport.ok).toBe(false)
+    expect(farReport.issues.map((item) => item.code)).toContain('geo-point-too-far')
+    expect(preflightReportText(farReport, 'it')).toContain('ERRORE')
+    expect(preflightReportText(farReport, 'en')).toContain('ERROR')
   })
 
   it('reports geocoding failure, unknown themes and duplicate titles as warnings', () => {

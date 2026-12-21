@@ -82,7 +82,6 @@ export interface StoryResult {
   integrity: { pii_scrubbed: true, geo_mode: 'grid' | 'none', scrubbed_terms: number }
 }
 
-const MAX_TEXT = 4000
 const KINDS = new Set(['image', 'video', 'audio', 'text'])
 
 export async function publishStory(noteRaw: unknown, consentRaw: unknown): Promise<StoryResult> {
@@ -95,7 +94,7 @@ export async function publishStory(noteRaw: unknown, consentRaw: unknown): Promi
   const decision = validateConsent(hasCoords, { ...consent, allow_dispatch: true })
   if (!decision.accepted) throw new Error(decision.reason)
 
-  const { text, removed } = scrubText(note.text.slice(0, MAX_TEXT))
+  const { text, removed } = scrubText(note.text)
   let scrubbed = removed
   const media: MediaRef[] = Array.isArray(note.media)
     ? note.media
@@ -216,7 +215,7 @@ function sanitizeTranslations(raw: StoryInput['translations']): { value: StoryTr
     if (typeof candidate !== 'string') continue
     const trimmed = candidate.trim()
     if (!trimmed) continue
-    const scrubbed = scrubText(trimmed.slice(0, MAX_TEXT))
+    const scrubbed = scrubText(trimmed)
     removed += scrubbed.removed
     if (scrubbed.text.trim()) value[language] = scrubbed.text
   }

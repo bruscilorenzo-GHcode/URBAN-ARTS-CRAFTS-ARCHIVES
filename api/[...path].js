@@ -636,7 +636,6 @@ function normalizeStoryTheme(raw, suggestions = ALL_SUGGESTED_THEMES) {
 }
 
 // src/assist-urban/story.ts
-var MAX_TEXT = 4e3;
 var KINDS = /* @__PURE__ */ new Set(["image", "video", "audio", "text"]);
 async function publishStory(noteRaw, consentRaw) {
   const note = noteRaw ?? {};
@@ -647,7 +646,7 @@ async function publishStory(noteRaw, consentRaw) {
   const hasCoords = typeof note.lat === "number" && typeof note.lon === "number";
   const decision = validateConsent(hasCoords, { ...consent, allow_dispatch: true });
   if (!decision.accepted) throw new Error(decision.reason);
-  const { text, removed } = scrubText(note.text.slice(0, MAX_TEXT));
+  const { text, removed } = scrubText(note.text);
   let scrubbed = removed;
   const media = Array.isArray(note.media) ? note.media.filter((m) => m && typeof m.id === "string" && /^[a-f0-9]{18}$/.test(m.id) && KINDS.has(String(m.kind)) && Number.isFinite(m.size) && m.size >= 0).slice(0, 12).map((m) => {
     const timelineRaw = typeof m.timeline === "string" ? m.timeline.slice(0, 120) : "";
@@ -755,7 +754,7 @@ function sanitizeTranslations(raw) {
     if (typeof candidate !== "string") continue;
     const trimmed = candidate.trim();
     if (!trimmed) continue;
-    const scrubbed = scrubText(trimmed.slice(0, MAX_TEXT));
+    const scrubbed = scrubText(trimmed);
     removed += scrubbed.removed;
     if (scrubbed.text.trim()) value[language] = scrubbed.text;
   }
@@ -3308,7 +3307,7 @@ var CORS5 = {
 };
 var ID_RE4 = /^[a-z0-9][a-z0-9_-]{1,63}$/;
 var DAY_RE2 = /^\d{4}-\d{2}-\d{2}$/;
-var MAX_TEXT2 = 200;
+var MAX_TEXT = 200;
 function json6(status, body) {
   return new Response(JSON.stringify(body), {
     status,
@@ -3377,7 +3376,7 @@ function queryFromRecord(raw) {
   const input = raw && typeof raw === "object" ? raw : {};
   const themeId = typeof input.themeId === "string" && ID_RE4.test(input.themeId) ? input.themeId : void 0;
   const eventId = typeof input.eventId === "string" && ID_RE4.test(input.eventId) ? input.eventId : void 0;
-  const text = typeof input.text === "string" ? input.text.trim().slice(0, MAX_TEXT2) : "";
+  const text = typeof input.text === "string" ? input.text.trim().slice(0, MAX_TEXT) : "";
   const from = typeof input.from === "string" && DAY_RE2.test(input.from) ? input.from : void 0;
   const to = typeof input.to === "string" && DAY_RE2.test(input.to) ? input.to : void 0;
   const year = Number(input.year);

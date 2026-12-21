@@ -19,6 +19,8 @@ import {
 
 type DraftStatus = 'idle' | 'publishing' | 'published' | 'error'
 
+export const MAX_IMPORT_FILE_BYTES = 100 * 1024 * 1024
+
 interface ImportDraft extends DocumentStoryDraft {
   key: string
   geo: ResolvedStoryGeo
@@ -91,7 +93,7 @@ export default function DocxImportPanel({ t, ui, zone, onPublished }: Props) {
       setError(t.importNotDocx)
       return
     }
-    if (file.size > 25 * 1024 * 1024) {
+    if (file.size > MAX_IMPORT_FILE_BYTES) {
       setError(t.importTooLarge)
       return
     }
@@ -198,7 +200,6 @@ export default function DocxImportPanel({ t, ui, zone, onPublished }: Props) {
     stories: drafts.map((draft) => ({ draft, geo: draft.geo, themes: draft.themes, area: draft.area })),
     zone,
     allowedThemes: suggestions.map((theme) => theme.id),
-    maxChars: 4000,
   }), [docTitle, drafts, sourceKind, suggestions, zone])
   const blocking = preflight?.errors ?? 0
 
