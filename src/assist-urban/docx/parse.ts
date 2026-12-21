@@ -29,6 +29,8 @@ export interface DocumentStoryDraft {
   placeLine: string
   text: string
   geoSpec: DocumentGeoSpec
+  /** Literal "Sulla mappa:" line, kept in memory only for preflight checks. */
+  geoLine?: string
   why?: string
   links?: string
   /** Dominant themes from a "Temi:" / "Themes:" line in the document. */
@@ -129,6 +131,7 @@ function buildStoryDraft(
   let place = ''
   let when = ''
   let geoSpec: DocumentGeoSpec = { kind: 'none' }
+  let geoLine: string | undefined
   let why: string | undefined
   let links: string | undefined
   let themes: string[] | undefined
@@ -157,6 +160,7 @@ function buildStoryDraft(
     }
     const mapMatch = line.match(MAP_LINE_RE)
     if (mapMatch) {
+      geoLine = line
       geoSpec = parseMapLine(mapMatch[1] ?? '', place || placeLine)
       continue
     }
@@ -191,6 +195,7 @@ function buildStoryDraft(
     placeLine,
     text,
     geoSpec,
+    ...(geoLine ? { geoLine } : {}),
     ...(why ? { why } : {}),
     ...(links ? { links } : {}),
     ...(themes ? { themes } : {}),

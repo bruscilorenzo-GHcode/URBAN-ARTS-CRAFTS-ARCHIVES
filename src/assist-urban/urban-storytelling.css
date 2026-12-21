@@ -1032,3 +1032,20 @@ html.urban-route {
 .au-agenda-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 7px; }
 .au-agenda-source { font: 600 11px "Manrope", ui-sans-serif, sans-serif; color: #1d6f6a; }
 .au-agenda-empty { margin: 0; }
+
+/* Import preflight: curator-facing formatting checks for DOCX/PDF dossiers. */
+.au-preflight { border: 1px solid var(--line, #d8d3c5); border-radius: 10px; padding: 10px 12px; margin: 10px 0 12px; background: #fffdf8; }
+.au-preflight.is-ok { border-color: #8fb59a; background: #f3f8f1; }
+.au-preflight.has-warnings { border-color: #d4b263; background: #fffaf0; }
+.au-preflight.has-errors { border-color: #c56b5a; background: #fff5f2; }
+.au-preflight-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.au-preflight-head b { font: 600 13px "Manrope", ui-sans-serif, sans-serif; }
+.au-preflight-head .au-chip { margin-left: auto; }
+.au-preflight-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.au-preflight-issue { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-left: 3px solid #d4b263; background: rgba(255, 255, 255, .65); border-radius: 4px; font: 400 12px/1.4 "Manrope", ui-sans-serif, sans-serif; color: #2c2a25; }
+.au-preflight-issue.error { border-left-color: #c56b5a; }
+.au-preflight-issue.warning { border-left-color: #d4b263; }
+.au-preflight-scope { font: 600 10px/1.2 "Manrope", ui-sans-serif, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #6a665c; }
+.au-preflight-issue small { color: #6a665c; font-size: 11px; }
+.au-import-row.has-error { border-color: #c56b5a; }
+.au-import-row.has-warning { border-color: #d4b263; }

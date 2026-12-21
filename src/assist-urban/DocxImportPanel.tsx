@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { DramaturgicalZone } from './pipeline/dramaturgical-zones'
 import type { Strings, UiLang } from './i18n'
 import type { PublishedStory, StoryTranslations, StoryTranslationStatus } from './story.js'
@@ -7,6 +7,7 @@ import { uploadFile } from './media-upload'
 import { parseDocxStories, type DocumentStoryDraft } from './docx/parse'
 import { geolocateDocumentStory, type ResolvedStoryGeo } from './docx/geolocate'
 import { publishDocumentStory } from './docx/publish'
+import { preflightImportedStories, preflightReportText } from './docx/preflight'
 import { lookupPilotArea, lookupPilotThemes, lookupPilotTranslations } from './docx/pilot-translations'
 import {
   MAX_STORY_THEMES,
@@ -52,6 +53,8 @@ export default function DocxImportPanel({ t, ui, zone, onPublished }: Props) {
   const [consent, setConsent] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const [sourceKind, setSourceKind] = useState<'docx' | 'pdf'>('docx')
+  const [docTitle, setDocTitle] = useState('')
 
   const releaseUrls = useCallback(() => {
     for (const url of urlsRef.current) URL.revokeObjectURL(url)
@@ -70,6 +73,7 @@ export default function DocxImportPanel({ t, ui, zone, onPublished }: Props) {
     setLoading(false)
     setPublishing(false)
     setConsent(false)
+    setDocTitle('')
     authorRef.current = ''
   }, [releaseUrls])
 
@@ -82,6 +86,7 @@ export default function DocxImportPanel({ t, ui, zone, onPublished }: Props) {
     const lowerName = file.name.toLowerCase()
     const isPdf = lowerName.endsWith('.pdf')
     const isDocx = lowerName.endsWith('.docx')
+    setSourceKind(isPdf ? 'pdf' : 'docx')
     if (!isDocx && !isPdf) {
       setError(t.importNotDocx)
       return
@@ -98,6 +103,7 @@ export default function DocxImportPanel({ t, ui, zone, onPublished }: Props) {
         ? await (await import('./docx/pdf')).parsePdfStories(bytes)
         : await parseDocxStories(bytes)
       if (runRef.current !== run) return
+      setDocTitle(parsed.title)
       setStage(t.importGeocoding)
       const next: ImportDraft[] = []
       for (const draft of parsed.stories) {
@@ -186,6 +192,28 @@ export default function DocxImportPanel({ t, ui, zone, onPublished }: Props) {
   const areas = drafts.filter((draft) => draft.geo.source === 'geocode').length
   const pending = drafts.filter((draft) => draft.geo.source === 'none').length
   const publishedCount = drafts.filter((draft) => draft.status === 'published').length
+  const preflight = useMemo(() => drafts.length === 0 ? null : preflightImportedStories({
+    documentTitle: docTitle,
+    source: sourceKind,
+    stories: drafts.map((draft) => ({ draft, geo: draft.geo, themes: draft.themes, area: draft.area })),
+    zone,
+    allowedThemes: suggestions.map((theme) => theme.id),
+    maxChars: 4000,
+  }), [docTitle, drafts, sourceKind, suggestions, zone])
+  const blocking = preflight?.errors ?? 0
+
+  const downloadReport = useCallback(() => {
+    if (!preflight) return
+    const text = preflightReportText(preflight, ui === 'en' ? 'en' : 'it')
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `controllo-formato-${zone.id}.txt`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+  }, [preflight, ui, zone.id])
 
   const publish = useCallback(async () => {
     const targets = drafts.filter((draft) => selected.has(draft.key) && draft.status !== 'published')
@@ -261,9 +289,53 @@ export default function DocxImportPanel({ t, ui, zone, onPublished }: Props) {
           <p className="au-hint" data-testid="docx-summary">
             {t.importSummary(drafts.length, points, areas, pending)}
           </p>
+          {preflight && (
+            <div
+              className={`au-preflight${preflight.errors > 0 ? ' has-errors' : preflight.warnings > 0 ? ' has-warnings' : ' is-ok'}`}
+              data-testid="import-preflight"
+            >
+              <div className="au-preflight-head">
+                <b>{t.importPreflightTitle}</b>
+                <span className="au-media-label" data-testid="import-preflight-counts">
+                  {t.importPreflightCounts(preflight.errors, preflight.warnings)}
+                </span>
+                <button type="button" className="au-chip" data-testid="import-preflight-download" onClick={downloadReport}>
+                  {t.importPreflightDownload}
+                </button>
+              </div>
+              {preflight.issues.length === 0
+                ? <p className="au-hint" data-testid="import-preflight-ok">{t.importPreflightOk}</p>
+                : (
+                  <ul className="au-preflight-list">
+                    {preflight.issues.map((item, issueIndex) => (
+                      <li
+                        key={`${item.code}-${item.storyIndex ?? 'doc'}-${issueIndex}`}
+                        className={`au-preflight-issue ${item.severity}`}
+                        data-code={item.code}
+                      >
+                        <span className="au-preflight-scope">
+                          {item.storyIndex !== undefined
+                            ? `${t.importPreflightCard(item.storyIndex)}${item.storyTitle ? ` · ${item.storyTitle}` : ''}`
+                            : t.importPreflightDoc}
+                        </span>
+                        <span>{ui === 'en' ? item.message.en : item.message.it}</span>
+                        {item.hint && <small>{ui === 'en' ? item.hint.en : item.hint.it}</small>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              {preflight.errors > 0 && (
+                <p className="au-error" data-testid="import-preflight-blocked">{t.importPreflightBlocked}</p>
+              )}
+            </div>
+          )}
           <ul className="au-import-list">
             {drafts.map((draft) => (
-              <li key={draft.key} className={`au-import-row${draft.status === 'published' ? ' done' : ''}`} data-testid={`docx-story-${draft.index}`}>
+              <li
+                key={draft.key}
+                className={`au-import-row${draft.status === 'published' ? ' done' : ''}${preflight?.issues.some((item) => item.severity === 'error' && item.storyIndex === draft.index) ? ' has-error' : preflight?.issues.some((item) => item.storyIndex === draft.index) ? ' has-warning' : ''}`}
+                data-testid={`docx-story-${draft.index}`}
+              >
                 <label className="au-import-check">
                   <input
                     type="checkbox"
@@ -360,7 +432,7 @@ export default function DocxImportPanel({ t, ui, zone, onPublished }: Props) {
               type="button"
               className="au-submit"
               data-testid="docx-publish"
-              disabled={publishing || loading || !consent || chosen.length === 0}
+              disabled={publishing || loading || !consent || chosen.length === 0 || blocking > 0}
               onClick={() => void publish()}
             >
               {publishing ? t.importPublishing : t.importPublish(chosen.length)}
