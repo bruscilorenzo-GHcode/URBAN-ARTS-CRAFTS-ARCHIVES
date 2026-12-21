@@ -1,9 +1,17 @@
-# URBAN ASSIST — Assistive Urban Storytelling
+# NAPOLI URBAN ARTS — arte urbana, design e festival
 
-**Reference version:** **v1.0.0** · `main` is always green (CI: tests + build).
+**Curatela:** Danilo Capasso · MUSI-CO · **Zona:** Napoli Est (Barra, Ponticelli, San Giovanni a Teduccio)
+**Live:** https://napoli-urban-arts.vercel.app · **Repo:** https://github.com/bruscilorenzo-GHcode/napoli-urban-arts
 
-| Canonical links | |
-| :--- | :--- |
+Fork del dispositivo **Assistive Urban Storytelling** dedicato a design urbano, street art,
+arte nello spazio pubblico e festival. Legge festival pluriennali, attività culturali e azioni
+istantanee pubbliche/private; il curatore è Danilo Capasso (password via env `CURATOR_TOKEN`).
+Il fork parte dal caso **Napoli Est** già attivo e usa **Vercel Blob** privato come archivio.
+
+Per il fork e la sincronizzazione con l'upstream vedi **`FORKING.md`**. Formato dossier
+DOCX/PDF e controlli automatici: **`docs/IMPORT_FORMAT.md`**.
+
+--- | :--- |
 | Live reference | https://urban-assist-982.netlify.app |
 | Repository | https://github.com/bruscilorenzo-GHcode/urban-assist |
 | Forking & upstream sync | `FORKING.md` |

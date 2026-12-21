@@ -1,12 +1,35 @@
-# Forking URBAN ASSIST — reference model
+# Forking NAPOLI URBAN ARTS — curatela Danilo Capasso
 
-**Reference repository:** https://github.com/bruscilorenzo-GHcode/urban-assist
-**Live reference deployment:** https://urban-assist-982.netlify.app
+**Reference repository:** https://github.com/bruscilorenzo-GHcode/napoli-urban-arts
+**Live reference deployment:** https://napoli-urban-arts.vercel.app
 **Reference version:** see the latest tag (`git tag -l 'v*' | sort -V | tail -1`); current: **v1.0.0**
 
-*(Italiano in breve: questo repo è la **versione reference**. I fork devono restare
-allineati a `main`/tag upstream e mettere le proprie personalizzazioni in
-pack/dati, non nel core; procedura di sync sotto.)*
+*(Italiano in breve: questo repo è la versione reference della curatela Napoli Est di
+Danilo Capasso. Per iniziare: fork su GitHub, branch di lavoro, personalizzazioni in
+pack/eventi/dati, sync da `upstream/main`. La produzione resta su Vercel.)*
+
+## 0 · Quick start per il fork di Danilo
+
+```bash
+# fork su GitHub di bruscilorenzo-GHcode/napoli-urban-arts, poi:
+git clone https://github.com/<danilo>/napoli-urban-arts.git
+cd napoli-urban-arts
+git remote add upstream https://github.com/bruscilorenzo-GHcode/napoli-urban-arts.git
+git checkout -b curatela/napoli-est
+npm ci
+npm run dev          # frontend locale
+# per le API Vercel in locale: npx vercel dev (richiede vercel link al proprio progetto)
+npm test && npm run build
+```
+
+**Password curatore:** non è nel repository; si imposta come variabile d'ambiente
+`CURATOR_TOKEN=Capasso2026` su Vercel (Production/Preview/Development) e in `.env.local`
+per lo sviluppo locale. `.env.local` è escluso da git.
+
+**Deploy del proprio fork su Vercel:** creare un progetto Vercel collegato al proprio
+repository, creare uno store **Vercel Blob privato** e collegarlo (env `BLOB_READ_WRITE_TOKEN`
+/ OIDC), impostare `CURATOR_TOKEN`, poi `npx vercel --prod`. Il fork ha dati propri: non
+vede né modifica il Blob della reference.
 
 ## 1 · What "reference" means
 
@@ -51,19 +74,22 @@ additive, the privacy invariants (consent → PII scrub → anonymous cell).
 
 ## 4 · Deploy your fork
 
-Each fork gets **its own Netlify site and its own Blobs** (data is site-scoped —
-a fork never sees the reference data, and the reference never sees yours):
+Each fork gets **its own Vercel project and its own private Vercel Blob store**
+(data is project-scoped — a fork never sees the reference data, and the
+reference never sees yours):
 
 ```bash
 npm ci
-npx netlify-cli sites:create --name <your-app-name> --account-slug <your-team>
-npx netlify-cli link --name <your-app-name>
-npx netlify-cli deploy --prod --build
+npx vercel link --yes --project <your-app-name>
+npx vercel storage create <your-blob-store> --type blob --access private --region fra1
+npx vercel storage connect <your-blob-store> --yes
+printf 'Capasso2026' | npx vercel env add CURATOR_TOKEN production
+npm test && npm run build
+npx vercel --prod
 ```
 
-Optional env: `GROQ_API_KEY` (voice transcription only). No database to
-provision; Netlify Blobs is the store. If the site comes up protected (SSO),
-turn protection off for public pilots.
+Optional env: `GROQ_API_KEY` (voice transcription only). The API is bundled
+into `api/[...path].js` by `npm run build:api` (included in `npm run build`).
 
 ## 5 · Data you may want to bring along
 
