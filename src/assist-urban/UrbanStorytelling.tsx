@@ -25,7 +25,7 @@ import { nearestActiveZone } from './nearest-zone'
 import { spreadMarkerPoints } from './marker-layout'
 import { isBilingualZone, placeLabelForLang, placesForZone, type MapLang } from './map-places'
 import { damascusTopoiForStory } from './book/network'
-import { NAPOLI_SEED_STORIES } from './seed-stories'
+import { FORK_ZONE_ID, NAPOLI_SEED_DZ, NAPOLI_SEED_STORIES } from './seed-stories'
 import { isChromaticColor, storyAccent } from './story-accent'
 import {
   bboxCenterZoom,
@@ -656,7 +656,7 @@ export default function UrbanStorytelling() {
         setZoneTokens(loadZoneTokens(storage))
 
         const merged = mergeZones(combined)
-        const activeZones = merged.filter((candidate) => candidate.status === 'active' && (candidate.id === 'napoli_est' || candidate.origin === 'pilot'))
+        const activeZones = merged.filter((candidate) => candidate.status === 'active' && (candidate.id === FORK_ZONE_ID || candidate.origin === 'pilot'))
         const urlDz = readUrlParams().dz
         const urlTarget = urlDz ? activeZones.find((candidate) => candidate.id === urlDz) : undefined
         const savedId = loadActiveZoneId(storage, merged)
@@ -926,7 +926,7 @@ export default function UrbanStorytelling() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const body = await res.json() as { stories?: unknown }
         const remoteStories = Array.isArray(body.stories) ? body.stories.filter(isPublishedStory) : []
-        const remote = remoteStories.length === 0 && zone.id === 'napoli_est' ? NAPOLI_SEED_STORIES : remoteStories
+        const remote = remoteStories.length === 0 && zone.id === NAPOLI_SEED_DZ ? NAPOLI_SEED_STORIES : remoteStories
         if (cancelled) return
         cacheStories(zone.id, remote, storage)
         setStories((prev) => {
@@ -937,12 +937,12 @@ export default function UrbanStorytelling() {
         })
       } catch {
         // Offline / remote archive unavailable: restore the last loaded wall
-        // of this DZ, or use the curated Napoli Est seed as a read-only demo.
+        // of this DZ, or use the curated zone seed as a read-only demo.
         const cached = loadCachedStories(zone.id, storage)
         if (cancelled) return
         const fallback = cached?.stories.length
           ? cached.stories
-          : zone.id === 'napoli_est' ? NAPOLI_SEED_STORIES : []
+          : zone.id === NAPOLI_SEED_DZ ? NAPOLI_SEED_STORIES : []
         if (fallback.length === 0) return
         setStories((prev) => {
           if (prev.some((story) => story.dz === zone.id)) return prev
@@ -2196,7 +2196,7 @@ export default function UrbanStorytelling() {
       <section className="au-map-controls" aria-label={t.zoneLabel}>
         <div className="au-modes">
           <span className="au-media-label">{t.zoneLabel}</span>
-          {zones.filter((candidate) => candidate.status === 'active' && (candidate.id === 'napoli_est' || candidate.origin === 'pilot')).map((candidate) => {
+          {zones.filter((candidate) => candidate.status === 'active' && (candidate.id === FORK_ZONE_ID || candidate.origin === 'pilot')).map((candidate) => {
             const origin = candidate.origin === 'pilot' ? t.pilotZone : t.curatedZone
             return (
               <button key={candidate.id}
@@ -2750,7 +2750,7 @@ export default function UrbanStorytelling() {
             <div className="au-story-loc">
               <label>{t.storyZoneLabel}
                 <select data-testid="story-zone" value={zone.id} onChange={(event) => switchZoneForStory(event.target.value)}>
-                  {zones.filter((candidate) => candidate.status === 'active' && (candidate.id === 'napoli_est' || candidate.origin === 'pilot')).map((candidate) => (
+                  {zones.filter((candidate) => candidate.status === 'active' && (candidate.id === FORK_ZONE_ID || candidate.origin === 'pilot')).map((candidate) => (
                     <option key={candidate.id} value={candidate.id}>
                       {candidate.label}{candidate.city && candidate.city !== candidate.label ? ` · ${candidate.city}` : ''}
                     </option>

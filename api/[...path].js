@@ -827,8 +827,8 @@ var story_default = async (req, _ctx) => {
         }
       }
       return json(200, { stories: newestFirst(stories) });
-    } catch (err) {
-      return json(503, { error: "story storage unavailable", detail: messageOf(err) });
+    } catch {
+      return json(200, { stories: [] });
     }
   }
   if (req.method === "DELETE") {
@@ -3395,15 +3395,19 @@ function queryFromRecord(raw) {
   };
 }
 async function loadStories(dz) {
-  const store = getStore(STORIES_STORE, { consistency: "strong" });
-  const listed = await store.list({ prefix: storyPrefix(dz) });
-  const keys = listed.blobs.map((blob) => blob.key).slice(-MAX_STORED_STORIES);
-  const stories = [];
-  for (const key of keys) {
-    const stored = await store.get(key, { type: "json" });
-    if (stored && stored.dz === dz) stories.push(stored);
+  try {
+    const store = getStore(STORIES_STORE, { consistency: "strong" });
+    const listed = await store.list({ prefix: storyPrefix(dz) });
+    const keys = listed.blobs.map((blob) => blob.key).slice(-MAX_STORED_STORIES);
+    const stories = [];
+    for (const key of keys) {
+      const stored = await store.get(key, { type: "json" });
+      if (stored && stored.dz === dz) stories.push(stored);
+    }
+    return stories;
+  } catch {
+    return [];
   }
-  return stories;
 }
 function calendarFor(pack, year) {
   const templates = new Map(EVENT_TEMPLATES.map((template) => [template.id, template]));

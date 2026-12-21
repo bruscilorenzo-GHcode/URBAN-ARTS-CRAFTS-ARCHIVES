@@ -4,6 +4,8 @@
 
 import type { PublishedStory } from './story.js'
 
+export const NAPOLI_SEED_DZ = 'napoli_est'
+export const FORK_ZONE_ID = NAPOLI_SEED_DZ
 const SEED_TS = '2026-12-20T09:'
 function seedStory(
   index: number,
@@ -23,7 +25,7 @@ function seedStory(
     lang: 'it',
     ts: `${SEED_TS}${String(index + 1).padStart(2, '0')}:00.000Z`,
     geo: { index: geoIndex, res: 8 },
-    dz: 'napoli_est',
+    dz: NAPOLI_SEED_DZ,
     area,
     chapter,
     comparative: false,

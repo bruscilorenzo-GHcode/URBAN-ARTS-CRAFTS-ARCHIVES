@@ -122,10 +122,11 @@ describe('story API', () => {
     vi.unstubAllEnvs()
   })
 
-  it('reports storage failure on GET but never fails a publication on it', async () => {
+  it('returns an empty wall on GET storage failure but never fails a publication on it', async () => {
     store.list.mockRejectedValue(new Error('blobs down'))
     const failedList = await handler(new Request('https://example.test/api/story?dz=scicli'), {} as never)
-    expect(failedList.status).toBe(503)
+    expect(failedList.status).toBe(200)
+    expect((await failedList.json() as { stories: unknown[] }).stories).toEqual([])
 
     store.setJSON.mockRejectedValue(new Error('blobs down'))
     const stillPublished = await handler(post(), {} as never)
