@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { mediaUrl } from './media-url'
 import type { MediaRef, PublishedStory } from './story.js'
 import type { Strings, UiLang } from './i18n'
 import type { StoryPalette } from './dominant-color'
@@ -134,7 +135,7 @@ export default function StoryDetailDialog({ story, t, ui, palette, canDelete, de
             >
               <img
                 className="au-detail-photo"
-                src={`/api/media?id=${media.id}`}
+                src={mediaUrl(media.id)}
                 alt={media.caption || t.detailPhoto}
                 loading="eager"
               />
@@ -150,7 +151,7 @@ export default function StoryDetailDialog({ story, t, ui, palette, canDelete, de
             <figure key={media.id} className="au-detail-video-wrap">
               <video
                 className="au-detail-video"
-                src={`/api/media?id=${media.id}`}
+                src={mediaUrl(media.id)}
                 controls
                 playsInline
                 preload="metadata"
@@ -172,7 +173,7 @@ export default function StoryDetailDialog({ story, t, ui, palette, canDelete, de
               </div>
               <audio
                 className="au-detail-audio"
-                src={`/api/media?id=${media.id}`}
+                src={mediaUrl(media.id)}
                 controls
                 preload="metadata"
                 aria-label={media.caption || t.detailAudio}
@@ -201,7 +202,7 @@ export default function StoryDetailDialog({ story, t, ui, palette, canDelete, de
         {others.length > 0 && (
           <div className="au-detail-media" data-testid="detail-other-media">
             {others.map((media) => (
-              <a key={media.id} href={`/api/media?id=${media.id}`} target="_blank" rel="noreferrer">
+              <a key={media.id} href={mediaUrl(media.id)} target="_blank" rel="noreferrer">
                 {media.caption || media.kind}
               </a>
             ))}

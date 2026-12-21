@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { mediaUrl } from './media-url'
 import * as L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import {
@@ -24,6 +25,7 @@ import { nearestActiveZone } from './nearest-zone'
 import { spreadMarkerPoints } from './marker-layout'
 import { isBilingualZone, placeLabelForLang, placesForZone, type MapLang } from './map-places'
 import { damascusTopoiForStory } from './book/network'
+import { NAPOLI_SEED_STORIES } from './seed-stories'
 import { isChromaticColor, storyAccent } from './story-accent'
 import {
   bboxCenterZoom,
@@ -213,7 +215,7 @@ function storyIcon(story: PublishedStory, palette: StoryPalette | undefined, map
     const dominant = chromaticPalette.length > 0 ? palette!.dominant : accent
     return L.divIcon({
       className: `au-story-icon au-story-icon-photo${active ? ' is-selected' : ''}`,
-      html: `<span class="au-story-icon-thumb" style="--ring:${ring};--dominant:${dominant}" title="${label}" aria-label="${label}"><img src="/api/media?id=${image.id}" alt=""></span>`,
+      html: `<span class="au-story-icon-thumb" style="--ring:${ring};--dominant:${dominant}" title="${label}" aria-label="${label}"><img src="${mediaUrl(image.id)}" alt=""></span>`,
       iconSize: [36, 36],
       iconAnchor: [18, 18],
     })
@@ -901,7 +903,7 @@ export default function UrbanStorytelling() {
     if (pending.length === 0) return
     void (async () => {
       for (const id of pending) {
-        const palette = await loadImagePalette(`/api/media?id=${id}`)
+        const palette = await loadImagePalette(mediaUrl(id))
         if (cancelled) {
           paletteRequestedRef.current.delete(id)
           continue
@@ -923,7 +925,8 @@ export default function UrbanStorytelling() {
         const res = await fetch(`/api/story?dz=${encodeURIComponent(zone.id)}`)
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const body = await res.json() as { stories?: unknown }
-        const remote = Array.isArray(body.stories) ? body.stories.filter(isPublishedStory) : []
+        const remoteStories = Array.isArray(body.stories) ? body.stories.filter(isPublishedStory) : []
+        const remote = remoteStories.length === 0 && zone.id === 'napoli_est' ? NAPOLI_SEED_STORIES : remoteStories
         if (cancelled) return
         cacheStories(zone.id, remote, storage)
         setStories((prev) => {
@@ -2990,7 +2993,7 @@ export default function UrbanStorytelling() {
                       onClick={() => openStoryDetail(story.id)}
                     >
                       {image
-                        ? <img className="au-compact-thumb" src={`/api/media?id=${image.id}`} alt="" loading="lazy" />
+                        ? <img className="au-compact-thumb" src={mediaUrl(image.id)} alt="" loading="lazy" />
                         : <span className="au-wall-dim" style={{ background: ARC_COLORS[story.media[0]?.kind ?? 'text'] }}>{story.media[0]?.kind ?? 'text'}</span>}
                       <div className="au-compact-main">
                         <span className="au-compact-title">{firstLine || story.text.slice(0, 80)}</span>

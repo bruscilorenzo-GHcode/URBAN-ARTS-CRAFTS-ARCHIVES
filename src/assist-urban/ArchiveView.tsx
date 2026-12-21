@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { mediaUrl } from './media-url'
 import type { PublishedStory } from './story.js'
 import type { Strings, UiLang } from './i18n'
 import type { DramaturgicalZone } from './pipeline/dramaturgical-zones'
@@ -224,7 +225,7 @@ function ArchiveRow({
     <li className="au-archive-row" data-testid={`archive-row-${story.id}`} onClick={onOpen}>
       <div className="au-archive-thumbwrap">
         {image
-          ? <img className="au-archive-thumb" src={`/api/media?id=${image.id}`} alt="" loading="lazy" />
+          ? <img className="au-archive-thumb" src={mediaUrl(image.id)} alt="" loading="lazy" />
           : <span className="au-archive-kind">{story.media[0]?.kind ?? 'text'}</span>}
       </div>
       <div className="au-archive-main">
