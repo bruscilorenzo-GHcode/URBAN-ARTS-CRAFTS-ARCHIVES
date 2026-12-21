@@ -1,8 +1,8 @@
 {
-  "name": "urban-assist",
+  "name": "urban-arts-crafts-archives",
   "private": true,
   "version": "1.0.0",
-  "description": "URBAN ASSIST \u2014 Assistive Urban Storytelling: multimedia stories anchored to Dramaturgical Zones, expandable to any city or inner area.",
+  "description": "URBAN-ARTS-CRAFTS-ARCHIVES — arte urbana, mestieri e archivi dello spazio pubblico (curatela Danilo Capasso · MUSI-CO · Napoli Est).",
   "type": "module",
   "scripts": {
     "dev": "vite",

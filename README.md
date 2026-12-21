@@ -1,38 +1,18 @@
-# NAPOLI URBAN ARTS — arte urbana, design e festival
+# URBAN-ARTS-CRAFTS-ARCHIVES
 
-**Curatela:** Danilo Capasso · MUSI-CO · **Zona:** Napoli Est (Barra, Ponticelli, San Giovanni a Teduccio)
-**Live:** https://napoli-urban-arts.vercel.app · **Repo:** https://github.com/bruscilorenzo-GHcode/napoli-urban-arts
+**Curatela:** Danilo Capasso · MUSI-CO · **Zona pilota:** Napoli Est (Barra, Ponticelli, San Giovanni a Teduccio)
+**Live:** https://urban-arts-crafts-archives.vercel.app · **Repo:** https://github.com/bruscilorenzo-GHcode/URBAN-ARTS-CRAFTS-ARCHIVES
 
 Fork del dispositivo **Assistive Urban Storytelling** dedicato a design urbano, street art,
-arte nello spazio pubblico e festival. Legge festival pluriennali, attività culturali e azioni
-istantanee pubbliche/private; il curatore è Danilo Capasso (password via env `CURATOR_TOKEN`).
-Il fork parte dal caso **Napoli Est** già attivo e usa **Vercel Blob** privato come archivio.
+arte nello spazio pubblico, festival e mestieri/archivi culturali. Legge festival pluriennali,
+attività culturali e azioni istantanee pubbliche/private; il curatore è Danilo Capasso
+(password via env `CURATOR_TOKEN`). Il fork parte dal caso **Napoli Est** già attivo e usa
+**Vercel Blob** privato come archivio.
 
 Whitepaper: **Archivi viventi dello spazio pubblico v1.0** (MUSI-CO × Super AI Studio, 13 pagine) — incluso nell'app e scaricabile dalla sezione Whitepaper.
 
 Per il fork e la sincronizzazione con l'upstream vedi **`FORKING.md`**. Formato dossier
 DOCX/PDF e controlli automatici: **`docs/IMPORT_FORMAT.md`**.
-
---- | :--- |
-| Live reference | https://urban-assist-982.netlify.app |
-| Repository | https://github.com/bruscilorenzo-GHcode/urban-assist |
-| Forking & upstream sync | `FORKING.md` |
-| Changelog / tags | `CHANGELOG.md` · `git tag -l` |
-
-Fork a **tag**, keep your work on a branch, rebase on `upstream/main`, and put
-territory customizations in **project packs / event data**, not in the core.
-
-A place-bound civic storytelling app. Citizens tell **multimedia stories** — text, photo,
-video, voice — anchored to a real place; the app turns them into **Dramaturgical Zones**
-campaigns and keeps the collection concentrated on one area at a time.
-
-Standalone repository: this is the **whole app** (no suite, no other projects). Fork it,
-add your city, deploy it.
-
-**Curated experiments:** **Scicli**, **Napoli Est**, **Beirut**.
-**Anything else:** pilots create cities and zones directly from the UI — geocoded, no
-account required. The pipeline is city-agnostic: a story always carries its zone, and the
-map and wall show only the active zone.
 
 ---
 

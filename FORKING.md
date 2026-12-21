@@ -1,8 +1,8 @@
-# Forking NAPOLI URBAN ARTS — curatela Danilo Capasso
+# Forking URBAN-ARTS-CRAFTS-ARCHIVES — curatela Danilo Capasso
 
-**Reference repository:** https://github.com/bruscilorenzo-GHcode/napoli-urban-arts
-**Live reference deployment:** https://napoli-urban-arts.vercel.app
-**Reference version:** see the latest tag (`git tag -l 'v*' | sort -V | tail -1`); current: **v1.0.1**
+**Reference repository:** https://github.com/bruscilorenzo-GHcode/URBAN-ARTS-CRAFTS-ARCHIVES
+**Live reference deployment:** https://urban-arts-crafts-archives.vercel.app
+**Reference version:** see the latest tag (`git tag -l 'v*' | sort -V | tail -1`); current: **v1.0.2**
 
 *(Italiano in breve: questo repo è la versione reference della curatela Napoli Est di
 Danilo Capasso. Per iniziare: fork su GitHub, branch di lavoro, personalizzazioni in
@@ -11,10 +11,10 @@ pack/eventi/dati, sync da `upstream/main`. La produzione resta su Vercel.)*
 ## 0 · Quick start per il fork di Danilo
 
 ```bash
-# fork su GitHub di bruscilorenzo-GHcode/napoli-urban-arts, poi:
-git clone https://github.com/<danilo>/napoli-urban-arts.git
-cd napoli-urban-arts
-git remote add upstream https://github.com/bruscilorenzo-GHcode/napoli-urban-arts.git
+# fork su GitHub di bruscilorenzo-GHcode/URBAN-ARTS-CRAFTS-ARCHIVES, poi:
+git clone https://github.com/<danilo>/URBAN-ARTS-CRAFTS-ARCHIVES.git
+cd URBAN-ARTS-CRAFTS-ARCHIVES
+git remote add upstream https://github.com/bruscilorenzo-GHcode/URBAN-ARTS-CRAFTS-ARCHIVES.git
 git checkout -b curatela/napoli-est
 npm ci
 npm run dev          # frontend locale

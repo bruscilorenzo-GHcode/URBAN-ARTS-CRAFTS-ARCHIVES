@@ -5,9 +5,9 @@ export const UI_LANGS: UiLang[] = ['it', 'en']
 
 const STRINGS = {
   it: {
-    brand: 'MUSI—CO × DANILO CAPASSO · ARTE URBANA, DESIGN E FESTIVAL',
+    brand: 'MUSI—CO × DANILO CAPASSO · URBAN-ARTS-CRAFTS-ARCHIVES',
     brandName: '— Napoli Est',
-    title: 'Napoli Est · arte urbana e festival',
+    title: 'URBAN-ARTS-CRAFTS-ARCHIVES',
     subtitle: 'Un dispositivo drammaturgico multimodale dedicato a design urbano, street art, arte nello spazio pubblico e festival. Legge in modo semplice festival pluriennali, attività culturali e azioni istantanee — pubbliche e private — nei quartieri di Barra, Ponticelli e San Giovanni a Teduccio. Ogni storia resta ancorata a un luogo, un tempo, un media e un autore; la decisione editoriale resta umana e il curatore è Danilo Capasso (MUSI-CO).',
     zoneLabel: 'Dramaturgical Zone',
     pilotMode: 'modalità pilota',
@@ -495,9 +495,9 @@ const STRINGS = {
     bulkWarnSingle: 'un solo tipo di media',
   },
   en: {
-    brand: 'MUSI—CO × DANILO CAPASSO · URBAN ART, DESIGN & FESTIVALS',
+    brand: 'MUSI—CO × DANILO CAPASSO · URBAN-ARTS-CRAFTS-ARCHIVES',
     brandName: '— East Naples',
-    title: 'East Naples · urban art & festivals',
+    title: 'URBAN-ARTS-CRAFTS-ARCHIVES',
     subtitle: 'A multimodal dramaturgical device dedicated to urban design, street art, art in public space and festivals. It makes pluriannual festivals, cultural activities and instant actions — public and private — legible across Barra, Ponticelli and San Giovanni a Teduccio. Every story stays anchored to a place, a time, a medium and an author; editorial decisions stay human and the curator is Danilo Capasso (MUSI-CO).',
     zoneLabel: 'Dramaturgical Zone',
     pilotMode: 'pilot mode',
