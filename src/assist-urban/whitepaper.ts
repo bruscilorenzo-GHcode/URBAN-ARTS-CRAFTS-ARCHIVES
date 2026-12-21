@@ -5,15 +5,18 @@ export interface WhitepaperMeta {
   date: string
   pages: number
   files: Record<UiLang, string>
+  /** Languages actually available as a separate PDF. */
+  available: UiLang[]
 }
 
 export const WHITEPAPER: WhitepaperMeta = {
-  version: 'v7.2',
-  date: '16 December 2026',
-  pages: 17,
+  version: 'v1.0',
+  date: '21 December 2026',
+  pages: 13,
+  available: ['it'],
   files: {
-    it: '/whitepaper/versioni-oltre-i-confini-giornalisti-v7.2-it.pdf',
-    en: '/whitepaper/versions-across-borders-journalists-v7.2-en.pdf',
+    it: '/whitepaper/archivi-viventi-spazio-pubblico-v1.0-it.pdf',
+    en: '/whitepaper/archivi-viventi-spazio-pubblico-v1.0-it.pdf',
   },
 }
 

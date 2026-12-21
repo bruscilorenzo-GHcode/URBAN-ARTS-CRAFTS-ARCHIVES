@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { WHITEPAPER, whitepaperFile } from '../src/assist-urban/whitepaper'
 
 describe('whitepaper metadata', () => {
-  it('points each UI language to its own published PDF', () => {
-    expect(whitepaperFile('it')).toBe('/whitepaper/versioni-oltre-i-confini-giornalisti-v7.2-it.pdf')
-    expect(whitepaperFile('en')).toBe('/whitepaper/versions-across-borders-journalists-v7.2-en.pdf')
-    expect(WHITEPAPER.files.it).not.toBe(WHITEPAPER.files.en)
-    expect(WHITEPAPER.version).toBe('v7.2')
-    expect(WHITEPAPER.pages).toBe(17)
+  it('points to the Napoli Est living-archives whitepaper v1.0 (IT)', () => {
+    expect(WHITEPAPER.version).toBe('v1.0')
+    expect(WHITEPAPER.pages).toBe(13)
+    expect(WHITEPAPER.available).toEqual(['it'])
+    expect(whitepaperFile('it')).toBe('/whitepaper/archivi-viventi-spazio-pubblico-v1.0-it.pdf')
+    expect(whitepaperFile('en')).toBe('/whitepaper/archivi-viventi-spazio-pubblico-v1.0-it.pdf')
   })
 })

@@ -12,6 +12,7 @@ export default function WhitepaperSection({ t, ui }: Props) {
   const [reader, setReader] = useState(false)
   const file = whitepaperFile(ui)
   const other: UiLang = ui === 'it' ? 'en' : 'it'
+  const hasOther = WHITEPAPER.available.includes(other)
   const difficulties: [string, string][] = [
     [t.whitepaperDiffSaturation, t.whitepaperDiffSaturationDesc],
     [t.whitepaperDiffStaging, t.whitepaperDiffStagingDesc],
@@ -73,9 +74,11 @@ export default function WhitepaperSection({ t, ui }: Props) {
               <a className="au-chip au-wp-chip" href={whitepaperFile(ui)} target="_blank" rel="noreferrer" download>
                 {t.whitepaperDownload} · {ui.toUpperCase()}
               </a>
-              <a className="au-chip au-wp-chip" href={whitepaperFile(other)} target="_blank" rel="noreferrer" download>
-                {other === 'it' ? t.whitepaperIt : t.whitepaperEn}
-              </a>
+              {hasOther && (
+                <a className="au-chip au-wp-chip" href={whitepaperFile(other)} target="_blank" rel="noreferrer" download>
+                  {other === 'it' ? t.whitepaperIt : t.whitepaperEn}
+                </a>
+              )}
             </div>
           </div>
 
@@ -84,7 +87,9 @@ export default function WhitepaperSection({ t, ui }: Props) {
               <iframe className="au-wp-frame" src={`${file}#view=FitH`} title={t.whitepaperReaderTitle} />
               <div className="au-row au-tight au-wp-readerlinks">
                 <a className="au-chip" href={whitepaperFile('it')} target="_blank" rel="noreferrer">{t.whitepaperIt} ↗</a>
-                <a className="au-chip" href={whitepaperFile('en')} target="_blank" rel="noreferrer">{t.whitepaperEn} ↗</a>
+                {WHITEPAPER.available.includes('en') && (
+                  <a className="au-chip" href={whitepaperFile('en')} target="_blank" rel="noreferrer">{t.whitepaperEn} ↗</a>
+                )}
               </div>
             </div>
           )}

@@ -8,6 +8,8 @@ arte nello spazio pubblico e festival. Legge festival pluriennali, attività cul
 istantanee pubbliche/private; il curatore è Danilo Capasso (password via env `CURATOR_TOKEN`).
 Il fork parte dal caso **Napoli Est** già attivo e usa **Vercel Blob** privato come archivio.
 
+Whitepaper: **Archivi viventi dello spazio pubblico v1.0** (MUSI-CO × Super AI Studio, 13 pagine) — incluso nell'app e scaricabile dalla sezione Whitepaper.
+
 Per il fork e la sincronizzazione con l'upstream vedi **`FORKING.md`**. Formato dossier
 DOCX/PDF e controlli automatici: **`docs/IMPORT_FORMAT.md`**.
 

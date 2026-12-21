@@ -2,7 +2,7 @@
 
 **Reference repository:** https://github.com/bruscilorenzo-GHcode/napoli-urban-arts
 **Live reference deployment:** https://napoli-urban-arts.vercel.app
-**Reference version:** see the latest tag (`git tag -l 'v*' | sort -V | tail -1`); current: **v1.0.0**
+**Reference version:** see the latest tag (`git tag -l 'v*' | sort -V | tail -1`); current: **v1.0.1**
 
 *(Italiano in breve: questo repo è la versione reference della curatela Napoli Est di
 Danilo Capasso. Per iniziare: fork su GitHub, branch di lavoro, personalizzazioni in
